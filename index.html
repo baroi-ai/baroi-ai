@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baroi AI — Private AI Solutions & Independent Software Studio</title>
+    <meta name="title" content="Baroi AI — Private AI Solutions & Independent Software Studio" />
+    <meta name="description"
+        content="Built by one, powered by AI. Baroi AI develops simple, high-impact AI apps to make daily life easier for the common person. Privacy-first Android and Web solutions." />
+    <meta name="keywords"
+        content="Baroi AI, Private AI, Solo Developer, AI Solutions, Android Development, Web Apps, Privacy-First AI, Independent Software Studio, AI for everyone" />
+    <meta name="author" content="Baroi AI" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baroi-ai.github.io/" />
+    <meta property="og:title" content="Baroi AI — Private AI Solutions & Independent Software Studio" />
+    <meta property="og:description"
+        content="Built by one, powered by AI. Simple, high-impact AI apps designed to make your daily life easier with absolute privacy." />
+    <meta property="og:image" content="/img/logo.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://baroi-ai.github.io/" />
+    <meta property="twitter:title" content="Baroi AI — Private AI Solutions & Independent Software Studio" />
+    <meta property="twitter:description"
+        content="Built by one, powered by AI. High-impact AI apps for everyday life. Private for You." />
+    <meta property="twitter:image" content="/img/logo.png" />
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { syne: ['Syne', 'sans-serif'], mono: ['DM Mono', 'monospace'], inter: ['Inter', 'sans-serif'], },
+                    colors: { ink: '#0a0c10', panel: '#10141c', card: '#161b27', rim: '#1e2638', teal: { DEFAULT: '#2dd4bf', dim: '#1a8a7c', faint: '#0d3d38' }, sky: '#38bdf8', muted: '#6b7a99', soft: '#a8b5cc', bright: '#e2e8f5', }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+            overflow-y: auto;
+            /* Ensures scrolling still works */
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #0a0c10;
+            color: #a8b5cc;
+        }
+
+
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #2dd4bf, #38bdf8, #2dd4bf);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+            padding-right: 0.1em;
+            margin-right: -0.1em;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color .2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 1px;
+            background: #2dd4bf;
+            transition: width .25s ease;
+        }
+
+        .nav-link:hover {
+            color: #2dd4bf;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .lift-card {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .lift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px -10px rgba(45, 212, 191, 0.12);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: .05em;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            background: rgba(45, 212, 191, 0.07);
+            color: #2dd4bf;
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2dd4bf;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hr-teal {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.3), transparent);
+            margin: 0;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-1 {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-2 {
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        .float-3 {
+            animation: float 7s ease-in-out infinite 2s;
+        }
+
+        .float-4 {
+            animation: float 9s ease-in-out infinite 1.5s;
+        }
+
+        .app-icon {
+            width: 130px;
+            height: 130px;
+            border-radius: 28px;
+            background: #10141c;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7a99;
+            font-size: 0.8rem;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(45, 212, 191, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .app-icon:hover {
+            border-color: rgba(45, 212, 191, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Hurricane Ghost Styles */
+        #hurricane-ghost {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            filter: blur(40px);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            mix-blend-mode: screen;
+        }
+
+        #hurricane-ghost::after {
+            content: '';
+            position: absolute;
+            inset: 20%;
+            border: 2px solid rgba(56, 189, 248, 0.1);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: swirl 4s linear infinite;
+        }
+
+        @keyframes swirl {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app-icon {
+                width: 140px;
+                height: 140px;
+                border-radius: 32px;
+            }
+
+            .app-icon-large {
+                width: 170px;
+                height: 170px;
+                border-radius: 38px;
+            }
+        }
+
+        /* ===== MOBILE RESPONSIVE ADDITIONS ===== */
+
+        /* Mobile hamburger menu */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #a8b5cc;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Mobile app icons grid */
+        .mobile-app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            justify-items: center;
+            padding: 1rem 0;
+        }
+
+        .mobile-app-grid .app-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 22px;
+        }
+
+        /* Responsive glow blobs */
+        @media (max-width: 768px) {
+            .glow-blob {
+                filter: blur(120px);
+                opacity: 0.6;
+            }
+
+            #hurricane-ghost {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Prevent horizontal overflow on all sections */
+        section,
+        header,
+        footer {
+            overflow-x: hidden;
+        }
+
+        /* Smooth touch scrolling for portfolio */
+        .snap-x {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+
+<body class="font-inter antialiased relative overflow-x-hidden">
+
+    <!-- ===== HEADER WITH MOBILE MENU ===== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ink/95 backdrop-blur-md">
+        <nav class="w-full px-4 sm:px-6 md:px-12 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html"
+                class="flex items-center gap-2 sm:gap-3 font-syne font-extrabold text-lg sm:text-xl logo-text tracking-tight">
+                <img src="/img/logo.png" alt="Baroi AI Logo"
+                    class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 object-contain">
+                <span>Baroi AI</span>
+            </a>
+
+            <!-- Desktop nav -->
+            <div class="hidden md:flex items-center gap-6 text-sm text-soft">
+                <a href="/" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#portfolio" class="nav-link">Apps</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#privacy" class="nav-link">Privacy</a>
+                <a href="terms.html" class="nav-link">Terms</a>
+            </div>
+
+            <!-- Hamburger button (mobile) -->
+            <button id="hamburger-btn" class="md:hidden hamburger flex flex-col gap-[5px] p-2 z-50"
+                aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile menu dropdown -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-ink/98 backdrop-blur-md border-t border-rim">
+            <div class="flex flex-col px-6 py-4 gap-1">
+                <a href="/"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Home</a>
+                <a href="#about"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">About</a>
+                <a href="#portfolio"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Apps</a>
+                <a href="#contact"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Contact</a>
+                <a href="#privacy"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Privacy</a>
+                <a href="terms.html"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium">Terms</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home"
+        class="relative min-h-screen flex items-center justify-center grid-bg pt-20 sm:pt-24 pb-12 sm:pb-16 overflow-hidden">
+        <div id="hurricane-ghost"></div>
+
+        <div class="glow-blob w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] bg-teal/15 -top-20 -left-20 sm:-left-40">
+        </div>
+        <div class="glow-blob w-[250px] h-[250px] sm:w-[500px] sm:h-[500px] bg-sky/10 bottom-0 -right-10 sm:-right-20">
+        </div>
+
+        <div
+            class="relative z-10 w-full px-4 sm:px-6 md:px-12 pt-6 sm:pt-10 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12">
+            <div class="w-full lg:w-1/2 text-center lg:text-left">
+                <div class="fade-up">
+                    <span class="pill mb-4 sm:mb-6 inline-flex"><span class="pill-dot"></span>AI Solution</span>
+                </div>
+                <h1 class="fade-up font-syne italic font-extrabold text-4xl sm:text-6xl md:text-8xl lg:text-[7.5rem] text-bright leading-[1.05] tracking-tight mt-3 sm:mt-4 mb-4 sm:mb-6"
+                    style="animation-delay:.1s">
+                    Baroi<br /><span class="logo-text pr-2 sm:pr-4">AI</span>
+                </h1>
+                <p class="fade-up text-base sm:text-lg md:text-2xl text-soft font-light max-w-xl leading-relaxed mb-8 sm:mb-10 mx-auto lg:mx-0"
+                    style="animation-delay:.2s">
+                    Built by One. Powered by AI. <span class="text-teal">Private for You.</span><br />
+                    Building simple, high-impact AI apps that solve everyday problems and make life Easier & Faster for
+                    common People.
+                </p>
+                <div class="fade-up flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start"
+                    style="animation-delay:.3s">
+                    <a href="#portfolio"
+                        class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-syne font-semibold text-sm bg-teal text-ink hover:bg-teal/90 transition-colors">View
+                        Apps</a>
+                    <a href="#contact"
+                        class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-syne font-semibold text-sm border border-rim text-soft hover:border-teal hover:text-teal transition-colors">Get
+                        in Touch</a>
+                </div>
+
+                <!-- Mobile App Icons (visible only on small screens) -->
+                <div class="fade-up md:hidden mt-10" style="animation-delay:.45s">
+                    <div class="mobile-app-grid">
+                        <a href="https://deepsharkai.art/" target="_blank" rel="noopener noreferrer" class="block">
+                            <img src="/img/DeepSharkai.png" alt="DeepShark AI"
+                                class="app-icon shadow-[0_0_30px_rgba(45,212,191,0.15)]" />
+                            <p class="text-xs text-muted mt-2 text-center">DeepShark AI</p>
+                        </a>
+                        <a href="https://baroi-ai.github.io/privacy-pdf/" target="_blank" rel="noopener noreferrer"
+                            class="block">
+                            <img src="/img/PrivynyPDF.png" alt="Privacy PDF"
+                                class="app-icon shadow-[0_0_30px_rgba(56,189,248,0.15)]" />
+                            <p class="text-xs text-muted mt-2 text-center">Privacy PDF</p>
+                        </a>
+                        <a href="https://baroi-ai.github.io/velox-api/" target="_blank" rel="noopener noreferrer"
+                            class="block">
+                            <img src="/img/VloxoAPi.png" alt="Velox API"
+                                class="app-icon shadow-[0_0_30px_rgba(45,212,191,0.1)]" />
+                            <p class="text-xs text-muted mt-2 text-center">Velox API</p>
+                        </a>
+                        <a href="https://baroi-ai.github.io/fast-drop/" target="_blank" rel="noopener noreferrer"
+                            class="block">
+                            <img src="/img/FastDrop.png" alt="FastDrop"
+                                class="app-icon shadow-[0_0_30px_rgba(56,189,248,0.15)]" />
+                            <p class="text-xs text-muted mt-2 text-center">FastDrop</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="fade-up mt-10 sm:mt-16 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl mx-auto lg:mx-0"
+                    style="animation-delay:.4s">
+                    <div class="text-center lg:text-left">
+                        <p class="font-syne font-bold text-base sm:text-xl lg:text-2xl text-bright">Multi-Platform</p>
+                        <p class="text-xs lg:text-sm text-muted mt-1">Android & Web Focus</p>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <p class="font-syne font-bold text-base sm:text-xl lg:text-2xl text-bright">AI-First</p>
+                        <p class="text-xs lg:text-sm text-muted mt-1">Product Philosophy</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 text-center lg:text-left">
+                        <p class="font-syne font-bold text-base sm:text-xl lg:text-2xl text-bright">Govt. Verified</p>
+                        <p class="text-xs lg:text-sm text-muted mt-1">Registered Entity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop floating app icons (hidden on mobile) -->
+            <div class="w-full lg:w-1/2 relative h-[500px] lg:h-[600px] hidden md:block fade-up"
+                style="animation-delay:.5s">
+                <div class="absolute top-[5%] left-[10%] float-1 z-20 hover:z-50 transition-all">
+                    <a href="https://deepsharkai.art/" target="_blank" rel="noopener noreferrer" class="block">
+                        <img src="/img/DeepSharkai.png" alt="DeepShark AI"
+                            class="app-icon shadow-[0_0_40px_rgba(45,212,191,0.15)] border-teal/20" />
+                    </a>
+                </div>
+                <div class="absolute top-[30%] right-[5%] lg:right-[10%] float-2 z-30 hover:z-50 transition-all">
+                    <a href="https://baroi-ai.github.io/privacy-pdf/" target="_blank" rel="noopener noreferrer"
+                        class="block">
+                        <img src="/img/PrivynyPDF.png" alt="Privacy PDF"
+                            class="app-icon app-icon-large shadow-[0_0_50px_rgba(56,189,248,0.2)] border-sky/30" />
+                    </a>
+                </div>
+                <div class="absolute bottom-[10%] left-[15%] float-3 z-10 hover:z-50 transition-all">
+                    <a href="https://baroi-ai.github.io/velox-api/" target="_blank" rel="noopener noreferrer"
+                        class="block">
+                        <img src="/img/VloxoAPi.png" alt="Velox API"
+                            class="app-icon shadow-[0_0_40px_rgba(45,212,191,0.1)] border-teal/20" />
+                    </a>
+                </div>
+                <div class="absolute bottom-[5%] right-[30%] float-4 z-20 hover:z-50 transition-all">
+                    <a href="https://baroi-ai.github.io/fast-drop/" target="_blank" rel="noopener noreferrer"
+                        class="block">
+                        <img src="/img/FastDrop.png" alt="FastDrop"
+                            class="app-icon shadow-[0_0_40px_rgba(56,189,248,0.15)] border-sky/20" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div
+            class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none z-20">
+        </div>
+    </section>
+
+    <hr class="hr-teal relative z-20" />
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="relative bg-panel py-16 sm:py-24 md:py-32">
+        <div class="glow-blob w-[250px] h-[250px] sm:w-[450px] sm:h-[450px] bg-teal/10 top-10 right-0"></div>
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="fade-up mb-10 sm:mb-16 text-center lg:text-left">
+                <p class="font-mono text-teal text-xs tracking-widest uppercase mb-3">// The Solo Mission</p>
+                <h2 class="font-syne font-bold text-3xl sm:text-4xl md:text-6xl text-bright leading-tight">
+                    Built by One.<br />Powered by AI.<br /><span class="italic">Private for You.</span>
+                </h2>
+            </div>
+            <div class="fade-up grid md:grid-cols-2 gap-8 sm:gap-12 items-start max-w-7xl">
+                <div class="space-y-5 sm:space-y-6">
+                    <p class="text-soft text-sm sm:text-base md:text-lg leading-relaxed">
+                        Baroi AI is a solo-driven lab dedicated to a single goal: using advanced technology to solve the
+                        small, frustrating problems that common people face every day. I build <strong
+                            class="text-teal">with</strong> AI to create tools that are powerful enough for pros, but
+                        simple enough for everyone to use in their daily routine.
+                    </p>
+                    <p class="text-soft text-sm sm:text-base md:text-lg leading-relaxed">
+                        I believe your digital assistant should help you, not watch you. By engineering local-first
+                        solutions, I ensure that as your life gets easier, your data stays exactly where it
+                        belongs—private and under your control.
+                    </p>
+                </div>
+
+                <div class="grid gap-3 sm:gap-4">
+                    <div class="lift-card bg-card border border-rim rounded-xl p-4 sm:p-5 flex gap-3 sm:gap-4">
+                        <div class="text-teal mt-1 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-syne font-semibold text-bright text-sm mb-1">Daily Life Simplified</h3>
+                            <p class="text-muted text-xs sm:text-sm leading-relaxed">Focused on building apps that
+                                remove friction
+                                from common daily tasks, making high-end AI accessible and useful for the average user.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lift-card bg-card border border-rim rounded-xl p-4 sm:p-5 flex gap-3 sm:gap-4">
+                        <div class="text-teal mt-1 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.75h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-syne font-semibold text-bright text-sm mb-1">Zero-Cloud Privacy</h3>
+                            <p class="text-muted text-xs sm:text-sm leading-relaxed">Every tool is built with a strict
+                                "no-tracking" policy. Your personal information stays on your device, providing
+                                intelligence without compromising your privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PORTFOLIO SECTION ===== -->
+    <section id="portfolio" class="relative bg-ink py-16 sm:py-20 border-t border-rim">
+        <div class="w-full px-4 sm:px-6 md:px-12">
+            <div class="fade-up mb-6 sm:mb-8">
+                <p class="font-mono text-teal text-xs tracking-widest uppercase mb-2">// Portfolio</p>
+                <h2 class="font-syne font-bold text-xl sm:text-2xl md:text-3xl text-bright">Featured Apps</h2>
+            </div>
+            <div class="fade-up flex overflow-x-auto gap-4 sm:gap-6 md:gap-8 pb-6 sm:pb-8 snap-x snap-mandatory no-scrollbar"
+                style="animation-delay:.2s">
+                <a href="https://deepsharkai.art/" target="_blank" rel="noopener noreferrer"
+                    class="flex-none w-[90px] sm:w-[110px] md:w-[140px] snap-start group cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-[20px] sm:rounded-[24px] md:rounded-[32px] overflow-hidden shadow-lg border border-rim group-hover:border-teal/50 transition-all duration-300 group-hover:-translate-y-1 bg-panel">
+                        <img src="/img/DeepSharkai.png" alt="DeepShark AI" class="w-full h-full object-cover" />
+                    </div>
+                    <h3
+                        class="font-inter font-medium text-bright text-xs sm:text-sm md:text-base mt-2 sm:mt-3 truncate group-hover:text-teal transition-colors">
+                        DeepShark AI</h3>
+                </a>
+                <a href="https://baroi-ai.github.io/privacy-pdf/" target="_blank" rel="noopener noreferrer"
+                    class="flex-none w-[90px] sm:w-[110px] md:w-[140px] snap-start group cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-[20px] sm:rounded-[24px] md:rounded-[32px] overflow-hidden shadow-lg border border-rim group-hover:border-sky/50 transition-all duration-300 group-hover:-translate-y-1 bg-panel">
+                        <img src="/img/PrivynyPDF.png" alt="Privacy PDF" class="w-full h-full object-cover" />
+                    </div>
+                    <h3
+                        class="font-inter font-medium text-bright text-xs sm:text-sm md:text-base mt-2 sm:mt-3 truncate group-hover:text-sky transition-colors">
+                        Privacy PDF</h3>
+                </a>
+                <a href="https://baroi-ai.github.io/velox-api/" target="_blank" rel="noopener noreferrer"
+                    class="flex-none w-[90px] sm:w-[110px] md:w-[140px] snap-start group cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-[20px] sm:rounded-[24px] md:rounded-[32px] overflow-hidden shadow-lg border border-rim group-hover:border-teal/50 transition-all duration-300 group-hover:-translate-y-1 bg-panel">
+                        <img src="/img/VloxoAPi.png" alt="Velox API" class="w-full h-full object-cover" />
+                    </div>
+                    <h3
+                        class="font-inter font-medium text-bright text-xs sm:text-sm md:text-base mt-2 sm:mt-3 truncate group-hover:text-teal transition-colors">
+                        Velox API</h3>
+                </a>
+                <a href="https://baroi-ai.github.io/fast-drop/" target="_blank" rel="noopener noreferrer"
+                    class="flex-none w-[90px] sm:w-[110px] md:w-[140px] snap-start group cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-[20px] sm:rounded-[24px] md:rounded-[32px] overflow-hidden shadow-lg border border-rim group-hover:border-sky/50 transition-all duration-300 group-hover:-translate-y-1 bg-panel">
+                        <img src="/img/FastDrop.png" alt="FastDrop" class="w-full h-full object-cover" />
+                    </div>
+                    <h3
+                        class="font-inter font-medium text-bright text-xs sm:text-sm md:text-base mt-2 sm:mt-3 truncate group-hover:text-sky transition-colors">
+                        FastDrop</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="relative bg-panel py-16 sm:py-24 md:py-32 border-t border-rim overflow-hidden">
+        <div class="glow-blob w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-sky/10 -bottom-10 left-0"></div>
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="fade-up">
+                <p class="font-mono text-teal text-xs tracking-widest uppercase mb-3">// Get in Touch</p>
+                <h2 class="font-syne font-bold text-3xl sm:text-4xl md:text-6xl text-bright mb-3 sm:mb-4 leading-tight">
+                    Connect with Us
+                </h2>
+                <p class="text-soft text-sm sm:text-base mb-8 sm:mb-12 max-w-xl">
+                    For developer verification, app support, or business inquiries,
+                    reach out through our official channels.
+                </p>
+            </div>
+
+            <!-- Cards exactly like your original – left-aligned, no mx-auto -->
+            <div class="fade-up grid md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl">
+                <div class="bg-card border border-teal/30 rounded-2xl p-5 sm:p-8 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent pointer-events-none">
+                    </div>
+                    <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Email Address</p>
+                    <a href="mailto:subhodeepbaroi2@gmail.com"
+                        class="font-syne font-semibold text-bright text-lg sm:text-xl md:text-2xl break-all hover:text-teal transition-colors">
+                        subhodeepbaroi2@gmail.com
+                    </a>
+                    <p class="text-muted text-xs sm:text-sm mt-3">Primary contact for all technical and verification
+                        requests.</p>
+                </div>
+
+                <div class="bg-card border border-rim rounded-2xl p-5 sm:p-8">
+                    <p class="font-mono text-xs text-muted uppercase tracking-widest mb-4">Official Channels</p>
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div>
+                            <p class="text-xs text-muted uppercase mb-1">Instagram</p>
+                            <a href="https://instagram.com/baroi.ai" target="_blank" rel="noopener"
+                                class="text-bright hover:text-teal transition-colors font-medium text-sm sm:text-base">@baroi.ai</a>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted uppercase mb-1">Twitter (X)</p>
+                            <a href="https://x.com/baroi_ai" target="_blank" rel="noopener"
+                                class="text-bright hover:text-teal transition-colors font-medium text-sm sm:text-base">@baroi_ai</a>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-xs text-muted uppercase mb-1">LinkedIn</p>
+                            <a href="https://www.linkedin.com/in/subhodeepbaroi/" target="_blank" rel="noopener"
+                                class="text-bright hover:text-teal transition-colors font-medium truncate block text-sm sm:text-base">
+                                Subhodeep Baroi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRIVACY SECTION ===== -->
+    <section id="privacy" class="relative bg-panel py-16 sm:py-20 border-t border-rim">
+        <div class="glow-blob w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] bg-teal/5 top-0 left-0"></div>
+        <div class="w-full px-4 sm:px-6 md:px-12 relative z-10">
+            <div class="fade-up mb-8 sm:mb-12">
+                <p class="font-mono text-teal text-xs tracking-widest uppercase mb-2">// Data Governance</p>
+                <h2 class="font-syne font-bold text-2xl sm:text-3xl md:text-4xl text-bright">Privacy Commitment</h2>
+            </div>
+
+            <div class="fade-up grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8" style="animation-delay:.2s">
+                <div class="bg-card border border-rim p-5 sm:p-6 rounded-2xl">
+                    <h3 class="font-syne font-bold text-bright mb-2 sm:mb-3 text-sm sm:text-base">Zero Collection</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">By default, our apps do not collect or
+                        store personal
+                        identifiers. We believe in building tools that work for you, not your data.</p>
+                </div>
+                <div class="bg-card border border-rim p-5 sm:p-6 rounded-2xl">
+                    <h3 class="font-syne font-bold text-bright mb-2 sm:mb-3 text-sm sm:text-base">Local Intelligence
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">Whenever possible, AI processing happens
+                        directly on
+                        your device. Your prompts and results stay within your personal digital perimeter.</p>
+                </div>
+                <div class="bg-card border border-rim p-5 sm:p-6 rounded-2xl sm:col-span-2 md:col-span-1">
+                    <h3 class="font-syne font-bold text-bright mb-2 sm:mb-3 text-sm sm:text-base">Full Transparency</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">If an app requires an API or third-party
+                        service to
+                        function, it is clearly disclosed. We never sell or lease user information.</p>
+                </div>
+            </div>
+
+            <div class="fade-up mt-8 sm:mt-10 text-center md:text-left" style="animation-delay:.3s">
+                <a href="privacy.html"
+                    class="text-sm font-mono text-teal hover:text-sky transition-colors flex items-center justify-center md:justify-start gap-2">
+                    Read Full Privacy Policy
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-ink  py-8 sm:py-10">
+        <div
+            class="w-full px-4 sm:px-6 md:px-12 text-sm text-muted md:grid md:grid-cols-3 md:items-center flex flex-col gap-4 sm:gap-6">
+
+            <!-- Left -->
+            <div class="flex items-center justify-center md:justify-start gap-3">
+                <img src="/img/logo.png" alt="Baroi AI Logo" class="w-6 h-6 object-contain">
+                <p class="font-syne font-bold text-soft">Baroi AI</p>
+            </div>
+
+            <!-- Center -->
+            <p class="text-center text-xs sm:text-sm">
+                © 2026 Baroi AI. All rights reserved.
+            </p>
+
+            <!-- Right -->
+            <div class="flex flex-wrap justify-center md:justify-end gap-4 sm:gap-6">
+                <a href="index.html#about" class="hover:text-teal transition-colors">About</a>
+                <a href="privacy.html" class="hover:text-teal transition-colors">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-teal transition-colors">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Fade-up intersection observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Hurricane Ghost Logic (desktop only)
+        const hero = document.getElementById('home');
+        const ghost = document.getElementById('hurricane-ghost');
+
+        if (window.innerWidth > 768) {
+            hero.addEventListener('mousemove', (e) => {
+                const rect = hero.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                ghost.style.opacity = '1';
+                ghost.style.left = `${x}px`;
+                ghost.style.top = `${y}px`;
+            });
+
+            hero.addEventListener('mouseleave', () => {
+                ghost.style.opacity = '0';
+            });
+        }
+
+        // Mobile hamburger menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Close mobile menu on resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+
+</html>

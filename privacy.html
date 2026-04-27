@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Baroi AI</title>
+    <meta name="title" content="Privacy Policy — Baroi AI" />
+    <meta name="description"
+        content="Baroi AI Privacy Policy. Learn how we protect your data with zero-collection, local-first AI tools. Your privacy is our foundation." />
+    <meta name="keywords" content="Baroi AI, Privacy Policy, Data Protection, Zero Collection, Local AI, Private AI" />
+    <meta name="author" content="Baroi AI" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baroi-ai.github.io/privacy.html" />
+    <meta property="og:title" content="Privacy Policy — Baroi AI" />
+    <meta property="og:description"
+        content="Your data is yours. Baroi AI builds privacy-first tools with zero collection and local-first processing." />
+    <meta property="og:image" content="/img/logo.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://baroi-ai.github.io/privacy.html" />
+    <meta property="twitter:title" content="Privacy Policy — Baroi AI" />
+    <meta property="twitter:description"
+        content="Your data is yours. Baroi AI builds privacy-first tools with zero collection and local-first processing." />
+    <meta property="twitter:image" content="/img/logo.png" />
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        mono: ['DM Mono', 'monospace'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0a0c10',
+                        panel: '#10141c',
+                        card: '#161b27',
+                        rim: '#1e2638',
+                        teal: {
+                            DEFAULT: '#2dd4bf',
+                            dim: '#1a8a7c',
+                            faint: '#0d3d38'
+                        },
+                        sky: '#38bdf8',
+                        muted: '#6b7a99',
+                        soft: '#a8b5cc',
+                        bright: '#e2e8f5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari, Edge */
+        }
+
+        body {
+            background-color: #0a0c10;
+            color: #a8b5cc;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #2dd4bf, #38bdf8, #2dd4bf);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+            padding-right: 0.1em;
+            margin-right: -0.1em;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color .2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 1px;
+            background: #2dd4bf;
+            transition: width .25s ease;
+        }
+
+        .nav-link:hover {
+            color: #2dd4bf;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #2dd4bf;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: .05em;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            background: rgba(45, 212, 191, 0.07);
+            color: #2dd4bf;
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2dd4bf;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .3;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hr-teal {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.3), transparent);
+            margin: 0;
+        }
+
+        .lift-card {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .lift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px -10px rgba(45, 212, 191, 0.12);
+        }
+
+        /* Hamburger */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #a8b5cc;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Policy section styling */
+        .policy-section {
+            counter-reset: policy-counter;
+        }
+
+        .policy-section>div {
+            counter-increment: policy-counter;
+        }
+
+        .policy-number::before {
+            content: counter(policy-counter, decimal-leading-zero);
+        }
+
+        .policy-content p {
+            margin-bottom: 1rem;
+        }
+
+        .policy-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+
+        .policy-content ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-content ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #2dd4bf;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Sidebar nav active state */
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #2dd4bf;
+            padding-left: 0.5rem;
+            border-left: 2px solid #2dd4bf;
+        }
+
+        @media (max-width: 768px) {
+            .glow-blob {
+                filter: blur(120px);
+                opacity: 0.6;
+            }
+        }
+
+        section,
+        header,
+        footer {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body class="font-inter antialiased relative overflow-x-hidden">
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ink/95 backdrop-blur-md">
+        <nav class="w-full px-4 sm:px-6 md:px-12 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html"
+                class="flex items-center gap-2 sm:gap-3 font-syne font-extrabold text-lg sm:text-xl logo-text tracking-tight">
+                <img src="/img/logo.png" alt="Baroi AI Logo"
+                    class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 object-contain">
+                <span>Baroi AI</span>
+            </a>
+
+            <!-- Desktop nav -->
+            <div class="hidden md:flex items-center gap-6 text-sm text-soft">
+                <a href="/" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#portfolio" class="nav-link">Apps</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+                <a href="privacy.html" class="nav-link active">Privacy</a>
+                <a href="terms.html" class="nav-link">Terms</a>
+            </div>
+
+            <!-- Hamburger -->
+            <button id="hamburger-btn" class="md:hidden hamburger flex flex-col gap-[5px] p-2 z-50"
+                aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-ink/98 backdrop-blur-md border-t border-rim">
+            <div class="flex flex-col px-6 py-4 gap-1">
+                <a href="/"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Home</a>
+                <a href="index.html#about"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">About</a>
+                <a href="index.html#portfolio"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Apps</a>
+                <a href="index.html#contact"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Contact</a>
+                <a href="privacy.html"
+                    class="mobile-nav-link py-3 text-teal font-medium border-b border-rim/50">Privacy</a>
+                <a href="terms.html"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium">Terms</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="relative pt-24 sm:pt-28 pb-12 sm:pb-16 grid-bg overflow-hidden">
+        <div class="glow-blob w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-teal/10 -top-20 -left-20 sm:-left-40">
+        </div>
+        <div class="glow-blob w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] bg-sky/5 bottom-0 -right-10 sm:-right-20">
+        </div>
+
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="fade-up">
+                <span class="pill mb-4 sm:mb-6 inline-flex"><span class="pill-dot"></span>Legal</span>
+            </div>
+            <h1 class="fade-up font-syne font-extrabold text-3xl sm:text-5xl md:text-7xl text-bright leading-tight tracking-tight"
+                style="animation-delay: .1s">
+                Privacy<br class="hidden sm:block" /> Policy
+            </h1>
+            <p class="fade-up text-sm sm:text-base md:text-lg text-soft font-light max-w-2xl leading-relaxed mt-4 sm:mt-6"
+                style="animation-delay: .2s">
+                Your data belongs to you. This policy explains how Baroi AI handles (or more accurately,
+                <span class="text-teal">doesn't handle</span>) your personal information across all our products
+                and services.
+            </p>
+            <div class="fade-up mt-6 flex items-center gap-4 text-xs text-muted font-mono" style="animation-delay: .3s">
+                <span>Effective: January 2026</span>
+                <span class="w-1 h-1 rounded-full bg-muted"></span>
+                <span>Last Updated: January 2026</span>
+            </div>
+        </div>
+
+        <div
+            class="absolute bottom-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none z-20">
+        </div>
+    </section>
+
+    <hr class="hr-teal relative z-20" />
+
+    <!-- ===== PRIVACY CONTENT ===== -->
+    <section class="relative bg-ink py-16 sm:py-24 md:py-32">
+        <div
+            class="glow-blob w-[200px] h-[200px] sm:w-[350px] sm:h-[350px] bg-teal/5 top-1/3 right-0 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-16 max-w-7xl">
+
+                <!-- Sidebar / Table of Contents -->
+                <aside class="lg:w-64 flex-shrink-0 fade-up">
+                    <div class="lg:sticky lg:top-28 bg-card border border-rim rounded-2xl p-5 sm:p-6">
+                        <h3 class="font-syne font-bold text-bright text-sm mb-4 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                            On This Page
+                        </h3>
+                        <nav class="flex flex-col gap-1 text-xs sm:text-sm text-muted">
+                            <a href="#who-we-are" class="toc-link py-1.5 hover:text-teal transition-colors">Who We
+                                Are</a>
+                            <a href="#core-principles" class="toc-link py-1.5 hover:text-teal transition-colors">Core
+                                Principles</a>
+                            <a href="#info-we-collect"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Information We
+                                Collect</a>
+                            <a href="#how-we-use" class="toc-link py-1.5 hover:text-teal transition-colors">How We Use
+                                Data</a>
+                            <a href="#local-first" class="toc-link py-1.5 hover:text-teal transition-colors">Local-First
+                                Processing</a>
+                            <a href="#third-party" class="toc-link py-1.5 hover:text-teal transition-colors">Third-Party
+                                Services</a>
+                            <a href="#data-sharing" class="toc-link py-1.5 hover:text-teal transition-colors">Data
+                                Sharing</a>
+                            <a href="#data-retention" class="toc-link py-1.5 hover:text-teal transition-colors">Data
+                                Retention</a>
+                            <a href="#your-rights" class="toc-link py-1.5 hover:text-teal transition-colors">Your
+                                Rights</a>
+                            <a href="#children" class="toc-link py-1.5 hover:text-teal transition-colors">Children's
+                                Privacy</a>
+                            <a href="#changes" class="toc-link py-1.5 hover:text-teal transition-colors">Policy
+                                Changes</a>
+                            <a href="#contact-privacy"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Contact</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="flex-1 min-w-0 policy-content">
+
+                    <!-- Intro Card -->
+                    <div
+                        class="fade-up bg-card border border-teal/20 rounded-2xl p-5 sm:p-8 mb-10 sm:mb-14 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent pointer-events-none">
+                        </div>
+                        <div class="relative z-10">
+                            <h2 class="font-syne font-bold text-bright text-lg sm:text-xl mb-3">In Simple Terms</h2>
+                            <p class="text-soft text-sm sm:text-base leading-relaxed">
+                                We built Baroi AI with a <strong class="text-teal">privacy-first</strong> mindset. Most
+                                of our tools process data locally on your device. We don't run ads, we don't track you,
+                                and we don't sell your data. Period. The details below exist for transparency and legal
+                                compliance, but the bottom line is simple:
+                                <strong class="text-bright">your data is yours</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy Sections -->
+                    <div class="policy-section space-y-10 sm:space-y-14">
+
+                        <!-- 1. Who We Are -->
+                        <div id="who-we-are" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Who We Are
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Baroi AI is an independent software studio operated by a solo developer,
+                                    <strong class="text-bright">Subhodeep Baroi</strong>, based in India. We develop
+                                    AI-powered Android and web applications designed to simplify everyday tasks while
+                                    respecting your digital privacy.
+                                </p>
+                                <p>
+                                    Our official website is
+                                    <a href="https://baroi-ai.github.io/" target="_blank"
+                                        class="text-teal hover:text-sky transition-colors underline underline-offset-2">https://baroi-ai.github.io/</a>.
+                                    For any questions regarding this policy, you can reach us at
+                                    <a href="mailto:subhodeepbaroi2@gmail.com"
+                                        class="text-teal hover:text-sky transition-colors underline underline-offset-2">subhodeepbaroi2@gmail.com</a>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Core Principles -->
+                        <div id="core-principles" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Our Core
+                                    Privacy
+                                    Principles</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>Everything we build is guided by these non-negotiable principles:</p>
+                                <ul class="mt-4 grid sm:grid-cols-2 gap-3">
+                                    <li class="!pl-4 !before:hidden bg-card border border-rim rounded-xl p-4">
+                                        <span class="text-teal font-mono text-xs block mb-1">01</span>
+                                        <strong class="text-bright text-sm">Zero Collection by Default</strong>
+                                        <span class="block text-muted text-xs mt-1">We don't collect what we don't
+                                            need.</span>
+                                    </li>
+                                    <li class="!pl-4 !before:hidden bg-card border border-rim rounded-xl p-4">
+                                        <span class="text-teal font-mono text-xs block mb-1">02</span>
+                                        <strong class="text-bright text-sm">Local-First Processing</strong>
+                                        <span class="block text-muted text-xs mt-1">AI runs on your device whenever
+                                            possible.</span>
+                                    </li>
+                                    <li class="!pl-4 !before:hidden bg-card border border-rim rounded-xl p-4">
+                                        <span class="text-teal font-mono text-xs block mb-1">03</span>
+                                        <strong class="text-bright text-sm">No Ads or Trackers</strong>
+                                        <span class="block text-muted text-xs mt-1">No advertising SDKs, no analytics
+                                            fingerprinting.</span>
+                                    </li>
+                                    <li class="!pl-4 !before:hidden bg-card border border-rim rounded-xl p-4">
+                                        <span class="text-teal font-mono text-xs block mb-1">04</span>
+                                        <strong class="text-bright text-sm">Full Transparency</strong>
+                                        <span class="block text-muted text-xs mt-1">If we use a service, we tell you
+                                            upfront.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 3. Information We Collect -->
+                        <div id="info-we-collect" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Information
+                                    We
+                                    Collect</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    <strong class="text-bright">In short:</strong> We collect almost nothing. Here's the
+                                    full breakdown:
+                                </p>
+
+                                <h3 class="font-syne font-semibold text-bright text-base sm:text-lg mt-6 mb-2">What We
+                                    <span class="text-teal">Do Not</span> Collect
+                                </h3>
+                                <ul>
+                                    <li>Personal identifiers (name, email, phone) — unless you voluntarily contact us
+                                    </li>
+                                    <li>Location data or GPS coordinates</li>
+                                    <li>Device contacts, photos, or files (unless an app feature explicitly requires
+                                        local
+                                        access with your permission)</li>
+                                    <li>Browsing history or cross-app activity</li>
+                                    <li>Advertising IDs or behavioral profiles</li>
+                                    <li>Biometric data of any kind</li>
+                                </ul>
+
+                                <h3 class="font-syne font-semibold text-bright text-base sm:text-lg mt-6 mb-2">What We
+                                    <span class="text-sky">May</span> Collect
+                                </h3>
+                                <ul>
+                                    <li>
+                                        <strong class="text-bright">Voluntary contact information:</strong> If you email
+                                        us, we receive your email address. We use it only to respond to you and never
+                                        add
+                                        it to marketing lists.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">Website analytics (anonymized):</strong> Our GitHub
+                                        Pages site may use basic, anonymized page-view counters. These do not track
+                                        individual users, use cookies, or collect personal data.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">Crash logs (if applicable):</strong> Some apps may
+                                        include opt-in crash reporting to help us fix bugs. These logs contain only
+                                        technical data (device model, OS version, error stack trace) and
+                                        <strong class="text-bright">never</strong> contain your personal content or
+                                        identifiers.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 4. How We Use Data -->
+                        <div id="how-we-use" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">How We Use
+                                    Information</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>The limited information we handle is used strictly for:</p>
+                                <ul>
+                                    <li><strong class="text-bright">Responding to your messages</strong> when you
+                                        voluntarily reach out via email or social media</li>
+                                    <li><strong class="text-bright">Improving app stability</strong> through anonymous
+                                        crash data (opt-in only)</li>
+                                    <li><strong class="text-bright">Understanding general traffic patterns</strong> on
+                                        our website (aggregate, non-personal data only)</li>
+                                </ul>
+                                <p class="text-bright font-medium mt-4">
+                                    We will never use your data for advertising, profiling, or selling to third parties.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Local-First Processing -->
+                        <div id="local-first" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Local-First
+                                    Processing</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    A core part of our engineering philosophy is <strong class="text-teal">local-first
+                                        AI</strong>. Whenever technically feasible, AI
+                                    processing happens directly on your device. This means:
+                                </p>
+                                <ul>
+                                    <li>Your prompts, inputs, and generated results stay on your device</li>
+                                    <li>No data is sent to external servers for processing</li>
+                                    <li>AI features work offline when possible</li>
+                                    <li>You maintain full control over your content at all times</li>
+                                </ul>
+                                <p>
+                                    In cases where an app requires cloud-based API calls (e.g., for capabilities that
+                                    can't run locally), this is <strong class="text-bright">clearly disclosed within the
+                                        app</strong> before you use that feature. You will always have the choice to opt
+                                    out of cloud-dependent features.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Third-Party Services -->
+                        <div id="third-party" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Third-Party
+                                    Services</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Some of our apps and our website may use third-party services. We carefully select
+                                    these services and disclose their use. They may include:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <strong class="text-bright">GitHub Pages:</strong> Our website and some web apps
+                                        are hosted on GitHub Pages. GitHub's own
+                                        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="text-teal hover:text-sky transition-colors underline underline-offset-2">privacy
+                                            policy</a> applies to their infrastructure.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">AI APIs (where disclosed):</strong> If an app
+                                        connects to an external AI service (such as OpenAI, Google, or others), this is
+                                        stated within the app. We recommend reviewing the respective provider's privacy
+                                        policy. We act only as a facilitator and do not store the data exchanged with
+                                        these services.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">Google Play Store:</strong> If you download our
+                                        apps from Google Play, Google may collect standard data per their own policies.
+                                        This is outside our control.
+                                    </li>
+                                </ul>
+                                <div class="bg-card border border-sky/20 rounded-xl p-4 mt-4">
+                                    <p class="text-xs text-muted font-mono uppercase tracking-widest mb-1">Important
+                                        Note</p>
+                                    <p class="text-sm text-soft">
+                                        We do not integrate any advertising SDKs, analytics trackers (like Google
+                                        Analytics or Firebase Analytics), or social media trackers in our applications.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Data Sharing -->
+                        <div id="data-sharing" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Data Sharing
+                                    &
+                                    Disclosure</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    We do <strong class="text-teal">not</strong> sell, trade, rent, or otherwise
+                                    transfer
+                                    your personal information to any outside parties. This includes:
+                                </p>
+                                <ul>
+                                    <li>Advertisers and ad networks</li>
+                                    <li>Data brokers</li>
+                                    <li>Analytics companies</li>
+                                    <li>Any third party for marketing purposes</li>
+                                </ul>
+                                <p>
+                                    The only exception is if we are legally required to disclose information in response
+                                    to a valid legal request from a government authority with proper jurisdiction.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 8. Data Retention -->
+                        <div id="data-retention" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Data
+                                    Retention
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Since we collect minimal data, retention is straightforward:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <strong class="text-bright">Email correspondence:</strong> Retained only as long
+                                        as needed to address your inquiry, then deleted within 90 days.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">Crash logs:</strong> Anonymized logs are retained
+                                        for
+                                        up to 90 days for debugging purposes, then automatically purged.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">On-device data:</strong> Any data stored locally by
+                                        our apps remains entirely under your control. You can delete it at any time by
+                                        clearing the app's storage or uninstalling the app.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 9. Your Rights -->
+                        <div id="your-rights" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Your Rights
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Regardless of your jurisdiction, we believe you have fundamental rights over your
+                                    data. You can:
+                                </p>
+                                <ul>
+                                    <li><strong class="text-bright">Access:</strong> Request a copy of any data we hold
+                                        about you</li>
+                                    <li><strong class="text-bright">Delete:</strong> Request that we delete any data we
+                                        hold about you</li>
+                                    <li><strong class="text-bright">Correct:</strong> Request correction of any
+                                        inaccurate information</li>
+                                    <li><strong class="text-bright">Opt-Out:</strong> Decline any optional data
+                                        collection (crash reporting, etc.)</li>
+                                    <li><strong class="text-bright">Portability:</strong> Request your data in a
+                                        portable format</li>
+                                </ul>
+                                <p>
+                                    To exercise any of these rights, email us at
+                                    <a href="mailto:subhodeepbaroi2@gmail.com"
+                                        class="text-teal hover:text-sky transition-colors underline underline-offset-2">subhodeepbaroi2@gmail.com</a>.
+                                    We will respond within 30 days.
+                                </p>
+
+                                <div class="bg-card border border-rim rounded-xl p-4 mt-4">
+                                    <p class="text-bright font-medium text-sm mb-2">Regional Compliance</p>
+                                    <p class="text-muted text-xs sm:text-sm">
+                                        This policy is designed to comply with India's Digital Personal Data Protection
+                                        Act (DPDPA), the EU's General Data Protection Regulation (GDPR), and the
+                                        California Consumer Privacy Act (CCPA). If your local privacy law provides
+                                        additional rights, we honor those as well.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 10. Children's Privacy -->
+                        <div id="children" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Children's
+                                    Privacy</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Our apps and services are not directed at children under the age of 13 (or the
+                                    applicable age of digital consent in your jurisdiction). We do not knowingly collect
+                                    personal information from children.
+                                </p>
+                                <p>
+                                    If you are a parent or guardian and believe your child has provided us with personal
+                                    data, please contact us immediately at
+                                    <a href="mailto:subhodeepbaroi2@gmail.com"
+                                        class="text-teal hover:text-sky transition-colors underline underline-offset-2">subhodeepbaroi2@gmail.com</a>
+                                    and we will promptly delete any such information.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 11. Changes -->
+                        <div id="changes" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Changes to
+                                    This
+                                    Policy</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    We may update this Privacy Policy from time to time to reflect changes in our
+                                    practices, technology, or legal requirements. When we make significant changes, we
+                                    will:
+                                </p>
+                                <ul>
+                                    <li>Update the "Last Updated" date at the top of this page</li>
+                                    <li>Post a notice on our website or within affected apps</li>
+                                </ul>
+                                <p>
+                                    We encourage you to review this policy periodically. Continued use of our services
+                                    after changes constitutes acceptance of the updated policy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 12. Contact -->
+                        <div id="contact-privacy" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="policy-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Contact Us
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    If you have any questions, concerns, or requests regarding this Privacy Policy or
+                                    how
+                                    we handle your data, please don't hesitate to reach out:
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-card border border-teal/20 rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Email</p>
+                                        <a href="mailto:subhodeepbaroi2@gmail.com"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base break-all hover:text-teal transition-colors">subhodeepbaroi2@gmail.com</a>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Website
+                                        </p>
+                                        <a href="https://baroi-ai.github.io/" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">baroi-ai.github.io</a>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">
+                                            Instagram</p>
+                                        <a href="https://instagram.com/baroi.ai" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">@baroi.ai</a>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Twitter
+                                            (X)</p>
+                                        <a href="https://x.com/baroi_ai" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">@baroi_ai</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom CTA -->
+                    <div class="fade-up mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-rim">
+                        <div
+                            class="bg-card border border-teal/20 rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent pointer-events-none">
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="font-syne font-bold text-bright text-lg sm:text-xl mb-2">Questions about our
+                                    privacy practices?</h3>
+                                <p class="text-muted text-xs sm:text-sm mb-5 max-w-md mx-auto">
+                                    We're always happy to discuss how we protect your data. Reach out anytime.
+                                </p>
+                                <a href="/index.html#contact"
+                                    class="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-syne font-semibold text-sm bg-teal text-ink hover:bg-teal/90 transition-colors">
+                                    Contact Us
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back to Home -->
+                    <div class="fade-up mt-8 text-center lg:text-left">
+                        <a href="/"
+                            class="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-teal transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                            </svg>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-ink  py-8 sm:py-10">
+        <div
+            class="w-full px-4 sm:px-6 md:px-12 text-sm text-muted md:grid md:grid-cols-3 md:items-center flex flex-col gap-4 sm:gap-6">
+
+            <!-- Left -->
+            <div class="flex items-center justify-center md:justify-start gap-3">
+                <img src="/img/logo.png" alt="Baroi AI Logo" class="w-6 h-6 object-contain">
+                <p class="font-syne font-bold text-soft">Baroi AI</p>
+            </div>
+
+            <!-- Center -->
+            <p class="text-center text-xs sm:text-sm">
+                © 2026 Baroi AI. All rights reserved.
+            </p>
+
+            <!-- Right -->
+            <div class="flex flex-wrap justify-center md:justify-end gap-4 sm:gap-6">
+                <a href="index.html#about" class="hover:text-teal transition-colors">About</a>
+                <a href="privacy.html" class="hover:text-teal transition-colors">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-teal transition-colors">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Fade-up observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Hamburger
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            }
+        });
+
+        // Sticky TOC active state on scroll
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('[id]');
+
+        function updateActiveToc() {
+            let current = '';
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150) {
+                    current = section.id;
+                }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveToc);
+        updateActiveToc();
+    </script>
+</body>
+
+</html>

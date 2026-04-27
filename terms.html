@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service — Baroi AI</title>
+    <meta name="title" content="Terms of Service — Baroi AI" />
+    <meta name="description"
+        content="Baroi AI Terms of Service. Read the rules, guidelines, and conditions governing your use of our apps, websites, and services." />
+    <meta name="keywords"
+        content="Baroi AI, Terms of Service, Terms and Conditions, User Agreement, Legal, Software License" />
+    <meta name="author" content="Baroi AI" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baroi-ai.github.io/terms.html" />
+    <meta property="og:title" content="Terms of Service — Baroi AI" />
+    <meta property="og:description"
+        content="Clear, fair terms governing your use of Baroi AI products. No hidden clauses, no tricks." />
+    <meta property="og:image" content="/img/logo.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://baroi-ai.github.io/terms.html" />
+    <meta property="twitter:title" content="Terms of Service — Baroi AI" />
+    <meta property="twitter:description"
+        content="Clear, fair terms governing your use of Baroi AI products. No hidden clauses, no tricks." />
+    <meta property="twitter:image" content="/img/logo.png" />
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        mono: ['DM Mono', 'monospace'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0a0c10',
+                        panel: '#10141c',
+                        card: '#161b27',
+                        rim: '#1e2638',
+                        teal: {
+                            DEFAULT: '#2dd4bf',
+                            dim: '#1a8a7c',
+                            faint: '#0d3d38'
+                        },
+                        sky: '#38bdf8',
+                        muted: '#6b7a99',
+                        soft: '#a8b5cc',
+                        bright: '#e2e8f5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+            overflow-y: auto;
+            /* Ensures scrolling still works */
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari, Edge */
+        }
+
+        body {
+            background-color: #0a0c10;
+            color: #a8b5cc;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #2dd4bf, #38bdf8, #2dd4bf);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+            padding-right: 0.1em;
+            margin-right: -0.1em;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color .2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 1px;
+            background: #2dd4bf;
+            transition: width .25s ease;
+        }
+
+        .nav-link:hover {
+            color: #2dd4bf;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #2dd4bf;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: .05em;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            background: rgba(45, 212, 191, 0.07);
+            color: #2dd4bf;
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2dd4bf;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .3;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hr-teal {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.3), transparent);
+            margin: 0;
+        }
+
+        .lift-card {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .lift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px -10px rgba(45, 212, 191, 0.12);
+        }
+
+        /* Hamburger */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #a8b5cc;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Policy section styling */
+        .terms-section {
+            counter-reset: terms-counter;
+        }
+
+        .terms-section>div {
+            counter-increment: terms-counter;
+        }
+
+        .terms-number::before {
+            content: counter(terms-counter, decimal-leading-zero);
+        }
+
+        .terms-content p {
+            margin-bottom: 1rem;
+        }
+
+        .terms-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+
+        .terms-content ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .terms-content ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #2dd4bf;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .terms-content ol {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+            counter-reset: list-counter;
+        }
+
+        .terms-content ol li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            counter-increment: list-counter;
+        }
+
+        .terms-content ol li::before {
+            content: counter(list-counter) '.';
+            position: absolute;
+            left: 0;
+            color: #2dd4bf;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        /* Sidebar nav active state */
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #2dd4bf;
+            padding-left: 0.5rem;
+            border-left: 2px solid #2dd4bf;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #2dd4bf, #38bdf8);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .glow-blob {
+                filter: blur(120px);
+                opacity: 0.6;
+            }
+        }
+
+        section,
+        header,
+        footer {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body class="font-inter antialiased relative overflow-x-hidden">
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ink/95 backdrop-blur-md">
+        <nav class="w-full px-4 sm:px-6 md:px-12 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html"
+                class="flex items-center gap-2 sm:gap-3 font-syne font-extrabold text-lg sm:text-xl logo-text tracking-tight">
+                <img src="/img/logo.png" alt="Baroi AI Logo"
+                    class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 object-contain">
+                <span>Baroi AI</span>
+            </a>
+
+            <!-- Desktop nav -->
+            <div class="hidden md:flex items-center gap-6 text-sm text-soft">
+                <a href="/" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#portfolio" class="nav-link">Apps</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+                <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="terms.html" class="nav-link active">Terms</a>
+            </div>
+
+            <!-- Hamburger -->
+            <button id="hamburger-btn" class="md:hidden hamburger flex flex-col gap-[5px] p-2 z-50"
+                aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-ink/98 backdrop-blur-md border-t border-rim">
+            <div class="flex flex-col px-6 py-4 gap-1">
+                <a href="/"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Home</a>
+                <a href="index.html#about"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">About</a>
+                <a href="index.html#portfolio"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Apps</a>
+                <a href="index.html#contact"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Contact</a>
+                <a href="privacy.html"
+                    class="mobile-nav-link py-3 text-soft hover:text-teal transition-colors font-medium border-b border-rim/50">Privacy</a>
+                <a href="terms.html" class="mobile-nav-link py-3 text-teal font-medium">Terms</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="relative pt-24 sm:pt-28 pb-12 sm:pb-16 grid-bg overflow-hidden">
+        <div class="glow-blob w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-sky/10 -top-20 -right-20 sm:-right-40">
+        </div>
+        <div class="glow-blob w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] bg-teal/5 bottom-0 -left-10 sm:-left-20">
+        </div>
+
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="fade-up">
+                <span class="pill mb-4 sm:mb-6 inline-flex"><span class="pill-dot"></span>Legal</span>
+            </div>
+            <h1 class="fade-up font-syne font-extrabold text-3xl sm:text-5xl md:text-7xl text-bright leading-tight tracking-tight"
+                style="animation-delay: .1s">
+                Terms of<br class="hidden sm:block" /> Service
+            </h1>
+            <p class="fade-up text-sm sm:text-base md:text-lg text-soft font-light max-w-2xl leading-relaxed mt-4 sm:mt-6"
+                style="animation-delay: .2s">
+                Simple, fair rules for using Baroi AI products and services. No hidden clauses,
+                <span class="text-teal">no legal traps</span> — just honest terms written for humans.
+            </p>
+            <div class="fade-up mt-6 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-muted font-mono"
+                style="animation-delay: .3s">
+                <span>Effective: January 2026</span>
+                <span class="w-1 h-1 rounded-full bg-muted hidden sm:block"></span>
+                <span class="hidden sm:block">Last Updated: January 2026</span>
+                <span class="w-1 h-1 rounded-full bg-muted"></span>
+                <span>Version 1.0</span>
+            </div>
+        </div>
+
+        <div
+            class="absolute bottom-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none z-20">
+        </div>
+    </section>
+
+    <hr class="hr-teal relative z-20" />
+
+    <!-- ===== TERMS CONTENT ===== -->
+    <section class="relative bg-ink py-16 sm:py-24 md:py-32">
+        <div
+            class="glow-blob w-[200px] h-[200px] sm:w-[350px] sm:h-[350px] bg-sky/5 top-1/3 left-0 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 w-full px-4 sm:px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-16 max-w-7xl">
+
+                <!-- Sidebar / Table of Contents -->
+                <aside class="lg:w-64 flex-shrink-0 fade-up">
+                    <div class="lg:sticky lg:top-28 bg-card border border-rim rounded-2xl p-5 sm:p-6">
+                        <h3 class="font-syne font-bold text-bright text-sm mb-4 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                            On This Page
+                        </h3>
+                        <nav class="flex flex-col gap-1 text-xs sm:text-sm text-muted">
+                            <a href="#acceptance"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Acceptance</a>
+                            <a href="#definitions"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Definitions</a>
+                            <a href="#eligibility"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Eligibility</a>
+                            <a href="#license" class="toc-link py-1.5 hover:text-teal transition-colors">License to
+                                Use</a>
+                            <a href="#acceptable-use"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Acceptable Use</a>
+                            <a href="#intellectual-property"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Intellectual Property</a>
+                            <a href="#user-content" class="toc-link py-1.5 hover:text-teal transition-colors">User
+                                Content</a>
+                            <a href="#ai-disclaimer" class="toc-link py-1.5 hover:text-teal transition-colors">AI
+                                Disclaimer</a>
+                            <a href="#third-party" class="toc-link py-1.5 hover:text-teal transition-colors">Third-Party
+                                Links</a>
+                            <a href="#disclaimer" class="toc-link py-1.5 hover:text-teal transition-colors">Warranty
+                                Disclaimer</a>
+                            <a href="#liability" class="toc-link py-1.5 hover:text-teal transition-colors">Limitation of
+                                Liability</a>
+                            <a href="#indemnification"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Indemnification</a>
+                            <a href="#termination"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Termination</a>
+                            <a href="#governing-law" class="toc-link py-1.5 hover:text-teal transition-colors">Governing
+                                Law</a>
+                            <a href="#changes" class="toc-link py-1.5 hover:text-teal transition-colors">Changes to
+                                Terms</a>
+                            <a href="#contact-terms"
+                                class="toc-link py-1.5 hover:text-teal transition-colors">Contact</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="flex-1 min-w-0 terms-content">
+
+                    <!-- Intro Card -->
+                    <div
+                        class="fade-up bg-card border border-sky/20 rounded-2xl p-5 sm:p-8 mb-10 sm:mb-14 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-sky/5 to-transparent pointer-events-none">
+                        </div>
+                        <div class="relative z-10">
+                            <h2 class="font-syne font-bold text-bright text-lg sm:text-xl mb-3">The Short Version</h2>
+                            <p class="text-soft text-sm sm:text-base leading-relaxed">
+                                Use our apps responsibly. Don't abuse them. We own our code, you own your data.
+                                We provide our tools <strong class="text-teal">"as is"</strong> and do our best to keep
+                                them running smoothly. If something goes wrong, talk to us — we're a solo studio and we
+                                genuinely care. That's really it. The formal version below exists for legal clarity.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Terms Sections -->
+                    <div class="terms-section space-y-10 sm:space-y-14">
+
+                        <!-- 1. Acceptance -->
+                        <div id="acceptance" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Acceptance
+                                    of Terms</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    By accessing or using any product, application, website, or service provided by
+                                    <strong class="text-bright">Baroi AI</strong> ("we," "us," or "our"), you agree to
+                                    be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do
+                                    not use our services.
+                                </p>
+                                <p>
+                                    These Terms constitute a legally binding agreement between you ("User," "you," or
+                                    "your") and Baroi AI. By downloading our apps, visiting our websites, or using any
+                                    of our tools, you confirm that you have read, understood, and agree to be bound by
+                                    these Terms and our
+                                    <a href="privacy.html"
+                                        class="text-teal hover:text-sky transition-colors underline underline-offset-2">Privacy
+                                        Policy</a>.
+                                </p>
+                                <div
+                                    class="highlight-box bg-card border border-rim rounded-xl p-4 sm:p-5 pl-5 sm:pl-6 mt-4">
+                                    <p class="text-xs text-muted font-mono uppercase tracking-widest mb-1">Key Point</p>
+                                    <p class="text-sm text-soft">
+                                        Using any Baroi AI service — even just browsing our website — means you accept
+                                        these terms. Please read them carefully.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Definitions -->
+                        <div id="definitions" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Definitions
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>For clarity, here's what certain terms mean throughout this document:</p>
+                                <div class="grid gap-3 mt-4">
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <p class="font-syne font-semibold text-bright text-sm mb-1">"Services"</p>
+                                        <p class="text-muted text-xs sm:text-sm">All products, applications (Android,
+                                            web,
+                                            or otherwise), websites, APIs, tools, and software developed, published, or
+                                            distributed by Baroi AI.</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <p class="font-syne font-semibold text-bright text-sm mb-1">"User Content"</p>
+                                        <p class="text-muted text-xs sm:text-sm">Any data, text, files, inputs, prompts,
+                                            or materials you create, upload, process, or transmit through our Services.
+                                        </p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <p class="font-syne font-semibold text-bright text-sm mb-1">"AI Output"</p>
+                                        <p class="text-muted text-xs sm:text-sm">Any content, text, images, code, or
+                                            results generated by artificial intelligence features within our Services in
+                                            response to your inputs.</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <p class="font-syne font-semibold text-bright text-sm mb-1">"Baroi AI" / "We"
+                                        </p>
+                                        <p class="text-muted text-xs sm:text-sm">The independent software studio
+                                            operated
+                                            by Subhodeep Baroi, including all associated products, websites, and digital
+                                            properties.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Eligibility -->
+                        <div id="eligibility" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Eligibility
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    You must be at least <strong class="text-bright">13 years of age</strong> (or the
+                                    minimum age of digital consent in your jurisdiction) to use our Services. If you are
+                                    under 18, you must have the consent of a parent or legal guardian.
+                                </p>
+                                <p>
+                                    By using our Services, you represent and warrant that you meet these age
+                                    requirements
+                                    and have the legal capacity to enter into these Terms.
+                                </p>
+                                <p>
+                                    If you are using our Services on behalf of an organization, you represent that you
+                                    have the authority to bind that organization to these Terms.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4. License to Use -->
+                        <div id="license" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">License to
+                                    Use Our Services</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Subject to your compliance with these Terms, Baroi AI grants you a
+                                    <strong class="text-teal">limited, non-exclusive, non-transferable, revocable
+                                        license</strong> to:
+                                </p>
+                                <ul>
+                                    <li>Access and use our websites for personal, non-commercial purposes</li>
+                                    <li>Download and install our applications on devices you own or control</li>
+                                    <li>Use our tools and APIs as intended and documented</li>
+                                </ul>
+                                <p>This license does <strong class="text-bright">not</strong> permit you to:</p>
+                                <ul>
+                                    <li>Copy, modify, distribute, sell, or lease any part of our Services</li>
+                                    <li>Reverse engineer, decompile, or disassemble our software</li>
+                                    <li>Remove, alter, or obscure any proprietary notices or labels</li>
+                                    <li>Use our Services to build a competing product or service</li>
+                                    <li>Automate access to our Services (scraping, bots) without written permission</li>
+                                </ul>
+                                <div
+                                    class="highlight-box bg-card border border-rim rounded-xl p-4 sm:p-5 pl-5 sm:pl-6 mt-4">
+                                    <p class="text-xs text-muted font-mono uppercase tracking-widest mb-1">Open Source
+                                        Note</p>
+                                    <p class="text-sm text-soft">
+                                        Some of our projects may be open-sourced on GitHub. Open-source components are
+                                        governed by their respective licenses (e.g., MIT, Apache 2.0), which supersede
+                                        these Terms for those specific components.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Acceptable Use -->
+                        <div id="acceptable-use" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Acceptable
+                                    Use Policy</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    You agree to use our Services responsibly and lawfully. You must
+                                    <strong class="text-bright">not</strong>:
+                                </p>
+                                <ul>
+                                    <li>Use our Services for any illegal purpose or in violation of any applicable law
+                                        or regulation</li>
+                                    <li>Attempt to gain unauthorized access to any part of our Services, other accounts,
+                                        or connected systems</li>
+                                    <li>Transmit malware, viruses, or any code of a destructive nature through our
+                                        Services</li>
+                                    <li>Interfere with or disrupt the integrity or performance of our Services</li>
+                                    <li>Use our AI features to generate content that is harmful, abusive, defamatory,
+                                        obscene, or promotes violence or discrimination</li>
+                                    <li>Use automated tools to overload, stress-test, or abuse our APIs or web services
+                                    </li>
+                                    <li>Impersonate Baroi AI or misrepresent your affiliation with us</li>
+                                    <li>Collect, harvest, or scrape user data from our Services</li>
+                                </ul>
+                                <p>
+                                    We reserve the right to suspend or terminate your access to our Services if we
+                                    reasonably believe you have violated this Acceptable Use Policy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Intellectual Property -->
+                        <div id="intellectual-property" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Intellectual
+                                    Property</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    All content, design, graphics, logos, code, interfaces, and other intellectual
+                                    property
+                                    associated with Baroi AI and our Services are the exclusive property of Baroi AI
+                                    (Subhodeep Baroi) unless otherwise stated. This includes but is not limited to:
+                                </p>
+                                <ul>
+                                    <li>The "Baroi AI" name, logo, and brand assets</li>
+                                    <li>Application source code, designs, and UI/UX elements</li>
+                                    <li>Website design, layout, text, and graphics</li>
+                                    <li>Any original documentation, guides, or marketing materials</li>
+                                </ul>
+                                <p>
+                                    Our Services are protected by copyright, trademark, and other intellectual property
+                                    laws of India and international treaties. Nothing in these Terms grants you any
+                                    right
+                                    to use our trademarks, logos, or brand names without prior written consent.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 7. User Content -->
+                        <div id="user-content" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Your Content
+                                    & Data</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    <strong class="text-teal">You own your content.</strong> Any data, text, files,
+                                    prompts, or materials you create, upload, or process through our Services remain
+                                    entirely yours.
+                                </p>
+                                <p>
+                                    By using our AI-powered features, you understand and agree that:
+                                </p>
+                                <ul>
+                                    <li>You retain full ownership of your User Content</li>
+                                    <li>You retain ownership of AI Output generated from your inputs, to the extent
+                                        permitted by applicable law</li>
+                                    <li>We do not claim any ownership rights over your User Content or AI Output</li>
+                                    <li>We do not use your User Content to train our models or improve our services
+                                        without your explicit consent</li>
+                                    <li>When processing happens locally on your device, your content never leaves your
+                                        device</li>
+                                </ul>
+                                <p>
+                                    You are solely responsible for the content you create and the prompts you provide.
+                                    You must ensure that your User Content does not infringe on the rights of any third
+                                    party or violate any applicable law.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 8. AI Disclaimer -->
+                        <div id="ai-disclaimer" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">AI-Generated
+                                    Content Disclaimer</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Our Services include features powered by artificial intelligence. While we strive to
+                                    provide accurate and helpful AI outputs, please be aware of the following:
+                                </p>
+
+                                <div class="grid sm:grid-cols-2 gap-3 mt-4">
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <svg class="w-5 h-5 text-sky mb-2" fill="none" stroke="currentColor"
+                                            stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                                        </svg>
+                                        <p class="text-bright font-medium text-sm mb-1">Not Always Accurate</p>
+                                        <p class="text-muted text-xs sm:text-sm">AI can produce incorrect, incomplete,
+                                            or
+                                            misleading information. Always verify important outputs independently.</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <svg class="w-5 h-5 text-sky mb-2" fill="none" stroke="currentColor"
+                                            stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                                        </svg>
+                                        <p class="text-bright font-medium text-sm mb-1">Not Professional Advice</p>
+                                        <p class="text-muted text-xs sm:text-sm">AI outputs should not be treated as
+                                            legal, medical, financial, or professional advice of any kind.</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <svg class="w-5 h-5 text-sky mb-2" fill="none" stroke="currentColor"
+                                            stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+                                        </svg>
+                                        <p class="text-bright font-medium text-sm mb-1">No Guarantee of Uniqueness</p>
+                                        <p class="text-muted text-xs sm:text-sm">AI-generated content may resemble
+                                            existing public content. You are responsible for checking originality.</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4">
+                                        <svg class="w-5 h-5 text-sky mb-2" fill="none" stroke="currentColor"
+                                            stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                                        </svg>
+                                        <p class="text-bright font-medium text-sm mb-1">Use at Your Own Discretion</p>
+                                        <p class="text-muted text-xs sm:text-sm">You are responsible for how you use
+                                            AI-generated content and any consequences thereof.</p>
+                                    </div>
+                                </div>
+
+                                <p class="mt-4">
+                                    <strong class="text-bright">Baroi AI is not liable</strong> for any actions taken,
+                                    decisions made, or damages incurred based on AI-generated content from our Services.
+                                    Always use your own judgment and consult qualified professionals when needed.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 9. Third-Party Links -->
+                        <div id="third-party" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Third-Party
+                                    Links & Services</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    Our Services may contain links to third-party websites, APIs, or services that are
+                                    not owned or controlled by Baroi AI. These include but are not limited to:
+                                </p>
+                                <ul>
+                                    <li>External AI service providers (e.g., OpenAI, Google)</li>
+                                    <li>Social media platforms (Instagram, Twitter/X, LinkedIn)</li>
+                                    <li>App distribution platforms (Google Play Store)</li>
+                                    <li>Hosting providers (GitHub Pages)</li>
+                                </ul>
+                                <p>
+                                    We have <strong class="text-bright">no control over</strong> and assume no
+                                    responsibility for the content, privacy policies, or practices of any third-party
+                                    services. We strongly encourage you to read the terms and privacy policies of any
+                                    third-party service you interact with through our products.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 10. Warranty Disclaimer -->
+                        <div id="disclaimer" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Warranty
+                                    Disclaimer</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <div
+                                    class="bg-card border border-teal/20 rounded-xl p-5 sm:p-6 relative overflow-hidden">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent pointer-events-none">
+                                    </div>
+                                    <div class="relative z-10">
+                                        <p class="font-syne font-bold text-bright text-base sm:text-lg mb-3">
+                                            OUR SERVICES ARE PROVIDED <span class="text-teal">"AS IS"</span> AND <span
+                                                class="text-teal">"AS AVAILABLE"</span>
+                                        </p>
+                                        <p class="text-soft text-sm sm:text-base leading-relaxed">
+                                            Without warranties of any kind, either express or implied. To the fullest
+                                            extent permitted by applicable law, Baroi AI disclaims all warranties,
+                                            express or implied, including but not limited to:
+                                        </p>
+                                    </div>
+                                </div>
+                                <ul class="mt-4">
+                                    <li>Implied warranties of merchantability, fitness for a particular purpose, and
+                                        non-infringement</li>
+                                    <li>Warranties that our Services will be uninterrupted, secure, or error-free</li>
+                                    <li>Warranties regarding the accuracy, reliability, or completeness of any content
+                                    </li>
+                                    <li>Warranties that defects will be corrected or that our Services are free of
+                                        viruses or harmful components</li>
+                                </ul>
+                                <p>
+                                    We do our best to provide reliable, high-quality tools, but as a solo studio, we
+                                    cannot guarantee 100% uptime or perfection. We appreciate your understanding.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 11. Limitation of Liability -->
+                        <div id="liability" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Limitation
+                                    of Liability</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    To the maximum extent permitted by applicable law, <strong class="text-bright">Baroi
+                                        AI, its operator, and affiliates shall not be liable</strong> for:
+                                </p>
+                                <ul>
+                                    <li>Any indirect, incidental, special, consequential, or punitive damages</li>
+                                    <li>Loss of profits, data, use, goodwill, or other intangible losses</li>
+                                    <li>Damages resulting from your access to, use of, or inability to access or use our
+                                        Services</li>
+                                    <li>Damages resulting from any conduct or content of any third party on or through
+                                        our Services</li>
+                                    <li>Damages resulting from AI-generated content that is inaccurate, inappropriate,
+                                        or harmful</li>
+                                    <li>Unauthorized access to, alteration of, or loss of your data or User Content</li>
+                                </ul>
+                                <p>
+                                    In no event shall our total aggregate liability exceed the amount you have paid to
+                                    Baroi AI in the twelve (12) months preceding the claim, or
+                                    <strong class="text-bright">₹1,000 (Indian Rupees One Thousand)</strong>, whichever
+                                    is less.
+                                </p>
+                                <p class="text-muted text-xs sm:text-sm mt-4">
+                                    Some jurisdictions do not allow the exclusion or limitation of certain damages, so
+                                    the above limitations may not apply to you. In such cases, our liability will be
+                                    limited to the fullest extent permitted by applicable law.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 12. Indemnification -->
+                        <div id="indemnification" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">
+                                    Indemnification</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    You agree to indemnify, defend, and hold harmless Baroi AI, its operator, and
+                                    affiliates from and against any claims, liabilities, damages, losses, and expenses
+                                    (including reasonable legal fees) arising out of or in any way connected with:
+                                </p>
+                                <ul>
+                                    <li>Your use of or access to our Services</li>
+                                    <li>Your violation of these Terms</li>
+                                    <li>Your violation of any rights of a third party</li>
+                                    <li>Your User Content or any content you generate using our AI features</li>
+                                </ul>
+                                <p>
+                                    We reserve the right, at our own expense, to assume the exclusive defense and
+                                    control
+                                    of any matter subject to indemnification by you.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 13. Termination -->
+                        <div id="termination" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Termination
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    We may suspend or terminate your access to our Services at any time, with or without
+                                    cause, and with or without notice. Common reasons for termination include:
+                                </p>
+                                <ul>
+                                    <li>Violation of these Terms or our Acceptable Use Policy</li>
+                                    <li>Abuse of our Services, APIs, or resources</li>
+                                    <li>Requests by law enforcement or government agencies</li>
+                                    <li>Discontinuation of a Service (in whole or in part)</li>
+                                </ul>
+                                <p>
+                                    You may also stop using our Services at any time. Upon termination:
+                                </p>
+                                <ul>
+                                    <li>Your right to access and use the Services will immediately cease</li>
+                                    <li>Any data stored locally on your device remains under your control</li>
+                                    <li>Provisions of these Terms that by their nature should survive termination will
+                                        survive, including intellectual property, warranty disclaimer, limitation of
+                                        liability, and indemnification</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 14. Governing Law -->
+                        <div id="governing-law" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Governing
+                                    Law & Disputes</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    These Terms shall be governed by and construed in accordance with the
+                                    <strong class="text-bright">laws of India</strong>, without regard to its conflict
+                                    of
+                                    law provisions.
+                                </p>
+                                <p>
+                                    Any disputes arising from or relating to these Terms or our Services shall be
+                                    resolved as follows:
+                                </p>
+                                <ol>
+                                    <li>
+                                        <strong class="text-bright">Informal Resolution:</strong> We encourage you to
+                                        contact us first at
+                                        <a href="mailto:subhodeepbaroi2@gmail.com"
+                                            class="text-teal hover:text-sky transition-colors underline underline-offset-2">subhodeepbaroi2@gmail.com</a>
+                                        so we can attempt to resolve the dispute informally within 30 days.
+                                    </li>
+                                    <li>
+                                        <strong class="text-bright">Jurisdiction:</strong> If informal resolution fails,
+                                        any legal action shall be brought exclusively in the courts of India. You
+                                        consent
+                                        to the personal jurisdiction of such courts.
+                                    </li>
+                                </ol>
+                                <p>
+                                    You agree to resolve disputes individually and waive any right to participate in a
+                                    class action lawsuit or class-wide arbitration.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 15. Changes to Terms -->
+                        <div id="changes" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Changes to
+                                    These Terms</h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    We reserve the right to modify or replace these Terms at any time at our sole
+                                    discretion. When we make changes:
+                                </p>
+                                <ul>
+                                    <li>We will update the "Last Updated" date at the top of this page</li>
+                                    <li>For significant changes, we will provide notice through our website or apps</li>
+                                    <li>The updated Terms become effective immediately upon posting</li>
+                                </ul>
+                                <p>
+                                    Your continued use of our Services after any changes constitutes acceptance of the
+                                    new Terms. If you do not agree with the modified Terms, you must stop using our
+                                    Services.
+                                </p>
+                                <p>
+                                    We recommend reviewing these Terms periodically to stay informed of any updates.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 16. Contact -->
+                        <div id="contact-terms" class="fade-up">
+                            <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                                <span
+                                    class="terms-number font-mono text-teal text-xs sm:text-sm mt-1.5 flex-shrink-0"></span>
+                                <h2 class="font-syne font-bold text-bright text-xl sm:text-2xl md:text-3xl">Contact Us
+                                </h2>
+                            </div>
+                            <div class="pl-8 sm:pl-12 space-y-4 text-sm sm:text-base text-soft leading-relaxed">
+                                <p>
+                                    If you have any questions about these Terms of Service, please reach out to us:
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-card border border-teal/20 rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Email</p>
+                                        <a href="mailto:subhodeepbaroi2@gmail.com"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base break-all hover:text-teal transition-colors">subhodeepbaroi2@gmail.com</a>
+                                        <p class="text-muted text-xs mt-2">For legal & terms inquiries</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Website
+                                        </p>
+                                        <a href="https://baroi-ai.github.io/" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">baroi-ai.github.io</a>
+                                        <p class="text-muted text-xs mt-2">Official Baroi AI website</p>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Instagram
+                                        </p>
+                                        <a href="https://instagram.com/baroi.ai" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">@baroi.ai</a>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">Twitter
+                                            (X)</p>
+                                        <a href="https://x.com/baroi_ai" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors">@baroi_ai</a>
+                                    </div>
+                                    <div class="bg-card border border-rim rounded-xl p-4 sm:p-5 sm:col-span-2">
+                                        <p class="font-mono text-xs text-muted uppercase tracking-widest mb-2">LinkedIn
+                                        </p>
+                                        <a href="https://www.linkedin.com/in/subhodeepbaroi/" target="_blank"
+                                            class="font-syne font-semibold text-bright text-sm sm:text-base hover:text-teal transition-colors truncate block">Subhodeep
+                                            Baroi</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Related Links -->
+                    <div class="fade-up mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-rim">
+                        <h3 class="font-syne font-bold text-bright text-base sm:text-lg mb-6">Related Legal Documents
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <a href="privacy.html"
+                                class="lift-card bg-card border border-rim rounded-2xl p-5 sm:p-6 group hover:border-teal/30 transition-all">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.75h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                                    </svg>
+                                    <h4
+                                        class="font-syne font-semibold text-bright text-sm group-hover:text-teal transition-colors">
+                                        Privacy Policy</h4>
+                                </div>
+                                <p class="text-muted text-xs sm:text-sm">Learn how we protect your data with
+                                    zero-collection,
+                                    local-first AI tools.</p>
+                            </a>
+                            <a href="/"
+                                class="lift-card bg-card border border-rim rounded-2xl p-5 sm:p-6 group hover:border-sky/30 transition-all">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <svg class="w-5 h-5 text-sky" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                    </svg>
+                                    <h4
+                                        class="font-syne font-semibold text-bright text-sm group-hover:text-sky transition-colors">
+                                        Back to Home</h4>
+                                </div>
+                                <p class="text-muted text-xs sm:text-sm">Explore our apps, learn about our mission, and
+                                    get
+                                    in touch.</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Back to Home -->
+                    <div class="fade-up mt-8 text-center lg:text-left">
+                        <a href="/"
+                            class="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-teal transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                            </svg>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-ink  py-8 sm:py-10">
+        <div
+            class="w-full px-4 sm:px-6 md:px-12 text-sm text-muted md:grid md:grid-cols-3 md:items-center flex flex-col gap-4 sm:gap-6">
+
+            <!-- Left -->
+            <div class="flex items-center justify-center md:justify-start gap-3">
+                <img src="/img/logo.png" alt="Baroi AI Logo" class="w-6 h-6 object-contain">
+                <p class="font-syne font-bold text-soft">Baroi AI</p>
+            </div>
+
+            <!-- Center -->
+            <p class="text-center text-xs sm:text-sm">
+                © 2026 Baroi AI. All rights reserved.
+            </p>
+
+            <!-- Right -->
+            <div class="flex flex-wrap justify-center md:justify-end gap-4 sm:gap-6">
+                <a href="index.html#about" class="hover:text-teal transition-colors">About</a>
+                <a href="privacy.html" class="hover:text-teal transition-colors">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-teal transition-colors">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+    <script>
+        // Fade-up observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Hamburger
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            }
+        });
+
+        // Sticky TOC active state on scroll
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('[id]');
+
+        function updateActiveToc() {
+            let current = '';
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150) {
+                    current = section.id;
+                }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveToc);
+        updateActiveToc();
+    </script>
+</body>
+
+</html>
